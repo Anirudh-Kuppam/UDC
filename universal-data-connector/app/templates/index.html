@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Universal Data Connector UI</title>
+</head>
+<body>
+
+<h2>Universal Data Connector</h2>
+
+<select id="source">
+    <option value="crm">CRM</option>
+    <option value="support">Support</option>
+    <option value="analytics">Analytics</option>
+</select>
+
+<button onclick="fetchData()">Fetch Data</button>
+
+<pre id="output"></pre>
+
+<script>
+async function fetchData() {
+    const source = document.getElementById("source").value;
+
+    const response = await fetch(`/data/${source}`, {
+        headers: {
+            "X-API-Key": "my-secret-key"
+        }
+    });
+
+    const data = await response.json();
+    document.getElementById("output").textContent =
+        JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
